@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(LectureFrameAlignment LANGUAGES CXX)
+
+find_package(OpenCV 4.13.0 EXACT CONFIG REQUIRED COMPONENTS core imgproc)
+add_executable(page-align page_align.cpp)
+target_compile_features(page-align PRIVATE cxx_std_17)
+target_link_libraries(page-align PRIVATE opencv_core opencv_imgproc)
+if(APPLE)
+    target_link_options(page-align PRIVATE "-Wl,-dead_strip")
+endif()

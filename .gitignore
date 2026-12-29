@@ -1,0 +1,15 @@
+.DS_Store
+/build/
+/release/
+*.app/
+*.syso
+*.exe
+*.dmg
+/resources/bin/
+*.sqlite*
+*.db
+.env*
+*.key
+*.pem
+*.log
+__pycache__/
