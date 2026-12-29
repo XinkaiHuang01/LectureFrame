@@ -84,6 +84,19 @@ func TestScanWithPageNumbersRetainsUnreadableSlide(t *testing.T) {
 	if !bytes.Contains(pdf, []byte("/Count 3")) {
 		t.Fatal("expected a three-page PDF")
 	}
+	// The command-line fallback takes a PGM over stdin. Exercise it separately
+	// so an unavailable worker cannot silently degrade to visual-only results.
+	cliReader, err := newPageReader(m, area, "status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cliReader.workerPath = filepath.Join(t.TempDir(), "missing-worker")
+	viaCLI, err := m.detectPages(ctx, v, box, scanSettings["normal"], func(float64) {}, area, cliReader, func(err error) {
+		t.Errorf("page number fallback failed: %v", err)
+	})
+	if err != nil || !slices.Equal(visibleTimes(viaCLI), pages) {
+		t.Fatalf("command-line OCR should match the worker: %+v, %v", viaCLI, err)
+	}
 	failedReader, err := newPageReader(m, area, "status")
 	if err != nil {
 		t.Fatal(err)

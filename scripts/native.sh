@@ -37,11 +37,15 @@ build_ocr() {
     -DBUILD_PROG=OFF -DENABLE_ZLIB=OFF -DENABLE_PNG=OFF -DENABLE_GIF=OFF -DENABLE_JPEG=OFF \
     -DENABLE_TIFF=OFF -DENABLE_WEBP=OFF -DENABLE_OPENJPEG=OFF
   cmake --build "$base/lept" --parallel "$jobs" --target install
+  # The optional debug caption font is stored as a TIFF. The number reader
+  # consumes raw pixels or PNM, so it never uses the debug image renderer.
+  local ocr_flags="-ffile-prefix-map=$root=. -DTESSERACT_DISABLE_DEBUG_FONTS"
   # Tesseract 5.5.1 uses getenv without its declaring header on LLVM-MinGW.
   if [[ $arch == windows ]]; then
-    opts+=(-DCMAKE_CXX_FLAGS="-ffile-prefix-map=$root=. -include cstdlib")
+    ocr_flags+=" -include cstdlib"
   fi
   cmake -S "$deps/tesseract-5.5.1" -B "$base/tess" "${opts[@]}" \
+    -DCMAKE_CXX_FLAGS="$ocr_flags" \
     -DCMAKE_PREFIX_PATH="$prefix" -DBUILD_TRAINING_TOOLS=OFF -DBUILD_TESTS=OFF -DGRAPHICS_DISABLED=ON \
     -DLEPT_TIFF_RESULT=1 -DDISABLE_TIFF=ON -DDISABLE_ARCHIVE=ON -DDISABLE_CURL=ON -DENABLE_NATIVE=OFF -DOPENMP_BUILD=OFF
   cmake --build "$base/tess" --parallel "$jobs" --target install
