@@ -105,13 +105,19 @@ func exampleSlide(i int) *image.RGBA {
 }
 
 func TestStudioArtwork(t *testing.T) {
+	var dayW, dayH int
 	for _, load := range []func() *ui.Bitmap{dayPrint, nightPrint} {
 		if load() == nil || load() != load() {
 			t.Fatal("missing or uncached artwork")
 		}
-		if w, h := load().Size(); w < 1024 || h < 600 {
+		w, h := load().Size()
+		if w < 1024 || h < 600 || 2*w != 3*h {
 			t.Fatalf("artwork dimensions %dx%d", w, h)
 		}
+		if dayW != 0 && (w != dayW || h != dayH) {
+			t.Fatal("the two print variants must align when switching themes")
+		}
+		dayW, dayH = w, h
 	}
 }
 

@@ -9,20 +9,22 @@
   <img src="docs/screens/day.png" alt="取帧台，左侧可导入文件或文件夹，右侧可选择课件区域、翻页灵敏度和页码辅助">
 </picture>
 
-Frame 是胶片的一格，也是框住课件的取景框。日出在胶片上逐格变化，选中的一帧从胶片上揭起，卷起纸角，成为一页讲义。夜间外观把太阳换成了月亮。[查看日夜插图与图标](docs/ART.md)
+Frame 是录像中的一帧，也是选取画面时的取景框。沿着胶片看，一条线逐步画成直角三角形。四个取景角框住画完的那一帧，纸角卷起，一页讲义就完成了。[查看日夜插图与图标](docs/ART.md)
 
 ## 下载与安装
 
-| 系统 | 2.0.0 安装包 |
+| 系统 | 2.0.1 安装包 |
 | --- | --- |
-| macOS 13 及以上，适用于两种芯片 | [通用版 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.0/LectureFrame-2.0.0-macOS-Universal.dmg) |
-| macOS 13 及以上，仅 Apple 芯片 | [arm64 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.0/LectureFrame-2.0.0-macOS-arm64.dmg) |
-| macOS 13 及以上，仅 Intel | [x86_64 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.0/LectureFrame-2.0.0-macOS-x86_64.dmg) |
-| Windows 10 / 11，64 位 | [x64 安装程序](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.0/LectureFrame-2.0.0-Windows-x64-Setup.exe) |
+| macOS 13 及以上，适用于两种芯片 | [通用版 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.1/LectureFrame-2.0.1-macOS-Universal.dmg) |
+| macOS 13 及以上，仅 Apple 芯片 | [arm64 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.1/LectureFrame-2.0.1-macOS-arm64.dmg) |
+| macOS 13 及以上，仅 Intel | [x86_64 DMG](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.1/LectureFrame-2.0.1-macOS-x86_64.dmg) |
+| Windows 10 / 11，64 位 | [x64 安装程序](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.1/LectureFrame-2.0.1-Windows-x64-Setup.exe) |
 
 Mac 打开磁盘映像，将 LectureFrame 拖入「应用程序」。Windows 运行安装程序，默认安装到当前用户目录。各安装包都包含视频解码、画面对齐和页码识别工具。
 
-macOS 版本使用本地临时签名，未经 Apple 公证。Windows 安装程序尚未签名。首次打开时系统可能提示无法验证发布者。请确认下载来源，并与[本版 SHA-256 校验值](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.0/SHA256SUMS.txt)核对。
+macOS 版本使用本地临时签名，未经 Apple 公证。Windows 安装程序尚未签名。首次打开时系统可能提示无法验证发布者。请确认下载来源，并与[本版 SHA-256 校验值](https://github.com/XinkaiHuang01/LectureFrame/releases/download/v2.0.1/SHA256SUMS.txt)核对。
+
+[下载上一版 2.0.0](https://github.com/XinkaiHuang01/LectureFrame/releases/tag/v2.0.0) · [所有版本](https://github.com/XinkaiHuang01/LectureFrame/releases)
 
 ## 从录像到讲义
 

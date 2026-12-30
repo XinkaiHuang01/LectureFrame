@@ -24,7 +24,7 @@ res="$contents/Resources"
 libs="$contents/Frameworks"
 codesign --verify --strict --deep "$app"
 cmp resources/macos/Info.plist "$contents/Info.plist"
-for file in dawn.png nocturne.png; do cmp "resources/$file" "$res/$file"; done
+for file in frame-day.png frame-night.png; do cmp "resources/$file" "$res/$file"; done
 cmp resources/macos/AppIcon.icns "$res/AppIcon.icns"
 cmp build/deps/eng.traineddata "$res/tessdata/eng.traineddata"
 test -s "$res/Licenses/THIRD_PARTY_NOTICES.txt"

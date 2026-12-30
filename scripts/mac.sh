@@ -27,7 +27,7 @@ for variant in "${targets[@]}"; do
   base=$stage/LectureFrame.app/Contents
   mkdir -p "$base/MacOS" "$base/Resources/Licenses"
   cp resources/macos/Info.plist "$base/"
-  cp resources/macos/AppIcon.icns resources/{dawn,nocturne}.png "$base/Resources/"
+  cp resources/macos/AppIcon.icns resources/{frame-day,frame-night}.png "$base/Resources/"
   case $variant in
     Universal) binaries=(build/main-arm64 build/main-amd64);;
     arm64) binaries=(build/main-arm64);;

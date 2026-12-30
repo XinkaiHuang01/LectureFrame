@@ -8,7 +8,7 @@ import subprocess
 root = Path(__file__).resolve().parent.parent
 stage = root / "build/windows"
 inspector = root / "build/deps/tools/llvm-mingw-20261215-ucrt-macos-universal/bin/llvm-objdump"
-installer = root / "release/LectureFrame-2.0.0-Windows-x64-Setup.exe"
+installer = root / "release/LectureFrame-2.0.1-Windows-x64-Setup.exe"
 seven = os.environ.get("SEVENZIP", "7zz")
 system = {"kernel32.dll", "bcrypt.dll", "ole32.dll", "shell32.dll",
           "advapi32.dll", "user32.dll", "ntdll.dll", "ws2_32.dll"}

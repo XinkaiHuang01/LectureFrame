@@ -68,8 +68,8 @@ func loadPrint(name string) func() *ui.Bitmap {
 	})
 }
 
-var dayPrint = loadPrint("dawn.png")
-var nightPrint = loadPrint("nocturne.png")
+var dayPrint = loadPrint("frame-day.png")
+var nightPrint = loadPrint("frame-night.png")
 
 func filmPrint(c *ui.Context, x, y float32) {
 	print := dayPrint
@@ -280,21 +280,35 @@ var (
 	iInfo = lineIcon("M12 16v-5m0-3.5v-.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0")
 )
 
-// A film cell and a sheet share the same horizon and orange exposure.
+// The empty state shows the same geometry slide as the two prints.
 var (
-	brand     = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 14V6h9m18 0h9v8M2 26v8h9m18 0h9v-8" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21a10 10 0 0 1 20 0" fill="#ff682e"/><path d="M8 22h24M10 27h20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`))
-	emptyFilm = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 60"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 21h82v30H2z" fill="#165098"/><path stroke="#ffefdb" stroke-width="2.5" stroke-dasharray="4 4" d="M4 25h78M4 47h78"/><path fill="#fff3d9" d="M2 29h14v14H2zm67 0h15v14H69z"/><g transform="rotate(-10 43 30)"><path d="M20 9H65V39L56 48H20Z" fill="#fffaf0"/><path d="M56 48v-9h9" fill="#ffcd78"/><path d="M31 30a11 11 0 0 1 22 0" fill="#ff7835" stroke="none"/><path d="M26 30h33M26 34h33M26 38h26"/></g></g></svg>`))
-	iFrame    = lineIcon("M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7z")
-	iCrop     = lineIcon("M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13")
-	iFit      = lineIcon("M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8M12 8v8")
-	iIn       = lineIcon("M14 14l6.5 6.5M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0M7 10h6m-3-3v6")
-	iOut      = lineIcon("M14 14l6.5 6.5M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0M7 10h6")
-	iWide     = lineIcon("M9 3H3v6m0-6 6.5 6.5M15 21h6v-6m0 6-6.5-6.5M15 3h6v6m0-6-6.5 6.5M9 21H3v-6m0 6 6.5-6.5")
-	iNarrow   = lineIcon("M9 3v6H3m6 0L3 3M15 3v6h6m-6 0 6-6M9 21v-6H3m6 0-6 6M15 21v-6h6m-6 0 6 6")
-	iSidebar  = lineIcon("M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM14 4v16")
-	iHand     = lineIcon("M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 9-10 8-13 3l-3-5a1.8 1.8 0 0 1 3-2l1 1z")
-	iPrev     = lineIcon("M15 5l-7 7 7 7")
-	iScan     = lineIcon("M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M2 12h20M8 8h8m-8 8h5")
+	brand     = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">` + resources.FrameMark + `</svg>`))
+	emptyFilm = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 60">
+		<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+			<path d="M2 21h82v30H2z" fill="#165098"/>
+			<path stroke="#ffefdb" stroke-width="2.5" stroke-dasharray="4 4" d="M4 25h78M4 47h78"/>
+			<path fill="#fff3d9" d="M2 29h14v14H2zm67 0h15v14H69z"/>
+			<g transform="rotate(-9 43 29)">
+				<path d="M18 9H68V38L59 47H18Z" fill="#fff9eb"/>
+				<path d="M59 47v-9h9" fill="#ff722c"/>
+				<g stroke="#164583">
+					<path d="M24 16h38" stroke-width="3"/>
+					<path d="M25 38h14V23Z M35 38v-4h4 M46 25h16m-16 5h16m-16 5h9" stroke-width="2"/>
+				</g>
+			</g>
+		</g>
+	</svg>`))
+	iFrame   = lineIcon("M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7z")
+	iCrop    = lineIcon("M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13")
+	iFit     = lineIcon("M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8M12 8v8")
+	iIn      = lineIcon("M14 14l6.5 6.5M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0M7 10h6m-3-3v6")
+	iOut     = lineIcon("M14 14l6.5 6.5M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0M7 10h6")
+	iWide    = lineIcon("M9 3H3v6m0-6 6.5 6.5M15 21h6v-6m0 6-6.5-6.5M15 3h6v6m0-6-6.5 6.5M9 21H3v-6m0 6 6.5-6.5")
+	iNarrow  = lineIcon("M9 3v6H3m6 0L3 3M15 3v6h6m-6 0 6-6M9 21v-6H3m6 0-6 6M15 21v-6h6m-6 0 6 6")
+	iSidebar = lineIcon("M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM14 4v16")
+	iHand    = lineIcon("M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 9-10 8-13 3l-3-5a1.8 1.8 0 0 1 3-2l1 1z")
+	iPrev    = lineIcon("M15 5l-7 7 7 7")
+	iScan    = lineIcon("M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M2 12h20M8 8h8m-8 8h5")
 
 	iHide     = lineIcon("M3 3l18 18M10 5.5C15 4.5 19 7 22 12l-2.5 3.3M6 7C4 8.5 3 10 2 12c3 5 9 9 15 5M10 10a3 3 0 0 0 4 4")
 	iGrip     = lineIcon("M9 5v.5m0 6v.5m0 6v.5M15 5v.5m0 6v.5m0 6v.5")

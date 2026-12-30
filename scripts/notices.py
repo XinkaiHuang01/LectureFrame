@@ -19,7 +19,7 @@ The following notices cover their respective components only.
 LectureFrame uses FFmpeg 9.1 under the LGPL version 2.1 or later.
 Its shared libraries can be replaced by compatible versions.
 Source archives for FFmpeg and dav1d are distributed with the release.
-https://github.com/XinkaiHuang01/LectureFrame/releases/tag/v2.0.0
+https://github.com/XinkaiHuang01/LectureFrame/releases/tag/v2.0.1
 Build commands and upstream sources are in scripts/media.sh and scripts/sources.sh.
 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 """)

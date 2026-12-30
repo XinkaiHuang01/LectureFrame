@@ -1,33 +1,38 @@
-# 一帧，成为一页
+# 从一帧到一页
 
-LectureWave 用海浪呼应 Wave。LectureFrame 取 Frame 的两层意思，连续影像中的一格，以及框选课件的取景框。
+LectureFrame 的首页是一段几何课。沿着胶片看，线段变成直角，再补上斜边、直角标记和虚线弧。四个取景角框住完整的板书，选中的画面离开胶片，在原来的位置留出一格空白。右下角翻起的纸张指向最后导出的讲义。
 
-取帧台上，胶片边缘的齿孔和每格不同高度的太阳表现时间推移。被选中的那一帧露出纸张背面，右下角卷起，指向最后导出的讲义。夜间版沿用同一个构图，将日出换成月升。留白区承载导入操作，进入预览后，画面中心留给课件。
-
-| 日间 | 夜间 |
+| 日间 · 纸上的蓝墨水 | 夜间 · 蓝底上的浅色板书 |
 | --- | --- |
-| [![日出与胶片](../resources/dawn.png)](../resources/dawn.png) | [![月升与胶片](../resources/nocturne.png)](../resources/nocturne.png) |
+| [![日间取帧台](screens/day.png)](../resources/frame-day.png) | [![夜间取帧台](screens/night.png)](../resources/frame-night.png) |
 
-[应用图标](../resources/icon.svg)用四个取景角、日轮和横向刻线概括这张图。[图标生成程序](../scripts/icons.go)将矢量图渲染为各平台图标，并为磁盘映像生成安装背景。
+两张插画保持相同构图。切换外观时，取景框、讲义和导入按钮留在原位。系统会根据插画裁切后的留白调整文件夹按钮的文字，避免盖住取景角。
+
+## 应用图标
+
+<img src="../resources/icon.png" width="128" height="128" alt="深蓝色取景角框住一张橙色折页">
+
+图标只保留取景角和折页，方便在任务栏大小下辨认。应用窗口与安装窗口共用[小尺寸标志](../resources/mark.go)。[图标生成程序](../scripts/icons.go)将[矢量图标](../resources/icon.svg)渲染为 macOS 和 Windows 使用的尺寸。
 
 ## 插图制作记录
 
-两幅背景使用内置图像生成工具制作。标题、按钮、拖放区和其他控件由 MyGo 在运行时绘制。下方保留两次制作使用的英文提示词。
+用内置图像生成工具编辑两次。第一张以 [2.0.0 的日间版画](https://github.com/XinkaiHuang01/LectureFrame/blob/v2.0.0/resources/dawn.png)为输入，第二张以本版日间图为输入。标题、按钮与提示均由 MyGo 绘制。以下保留两次使用的提示词。
 
-### 日间 · 文生图
-
-输出为 [resources/dawn.png](../resources/dawn.png)。
+### 日间 · [resources/frame-day.png](../resources/frame-day.png)
 
 ```text
-Use case: illustration-story
-A single landscape 3:2 full-bleed art print, original tactile Japanese woodblock print meets midcentury cinema poster for an app about extracting one still frame from a video into a page. Art only, no UI. The literal subject is a sweeping ribbon of deep indigo 35mm FILMSTRIP with precise off-white rectangular sprocket holes along BOTH edges and repeated distinct rectangular frames. The rich blue strip enters very large from the BOTTOM LEFT, curves with fluid perspective across the lower third and up the far right side. Each film cell is a miniature photogram of the SAME graphic: a red-orange sun in different phases of rising over thin horizontal engraved blue lines, sequential motion from frame to frame. At the RIGHT around x=76%, y=38%, one individual frame lifts free like a crisp warm white rectangular sheet of paper, tilted slightly, with subtle curled page corner and blue offset layer of shadow. Its print is a stunning pure vermilion orange sun over lines of deep cobalt, matching the film frames. Clear unforgettable silhouette, unmistakable visual metaphor. Make the film big and bold, with several superimposed fold-backs along the bottom, beautiful fine parallel hand-carved blue lines and small ivory details, vibrant ultramarine, Prussian blue, indigo, warm cream, vermilion inks, tactile textured paper, rich ink grain. The entire upper LEFT 56 percent of the canvas, down to y=60%, MUST BE COMPLETELY EMPTY LIGHT WARM IVORY PAPER, just beautiful quiet natural flecked grain. Deliberate asymmetry. No background scenery, mountains, cranes, boats, people, film reels, cameras, text, letters, numbers, seals, symbols, logos, UI or borders. Edge-to-edge beautiful screenprint on washi. No photorealism, 3D or vector clipart.
+Use case: precise-object-edit
+Image 1 is the edit target. Create a polished alternate DAY illustration for LectureFrame, a desktop app that takes a frame from lecture video to make a page of notes. Output a full-bleed landscape 3:2 print, art only. Preserve the original's exquisite tactile Japanese woodcut / vintage screenprint finish, subtle hand-cut engraving, blue-ink registration, warm light ivory washi texture, indigo and deep ultramarine, with very selective touches of vermilion.
+Make the FRAME ITSELF the hero. Transform the film into a strip of real GEOMETRY LECTURE SLIDES. Remove EVERY sun, moon, horizon, sea, landscape, wave, and sky. The sweeping dark blue 35mm filmstrip crosses the lower third of the sheet, very large at bottom left, rising at the far right, winding back on itself only near the bottom edge. Parallel rows of evenly spaced cream rectangular sprocket holes on both edges, strong continuous deep-blue cell dividers, bold flowing ribbon, hand-cut thin parallel engraved hatching in the reverse of the folded film below. Inside each frame is a miniature warm-paper course slide: the same clean diagram gradually drawn over time from one simple line segment to an elegant right-angled triangle with a dashed construction arc, plus three short straight indigo rules representing lecture notes. Keep the drawings beautifully sparse, graphic and easily legible.
+Above ONE clearly vacant film cell on the right, a single frame is lifting free and becoming a beautiful ivory LANDSCAPE printed lecture handout. The main page floats centered at x=73%, y=39% of the canvas, WIDTH about 29% of canvas, slightly rotated counterclockwise, with a dark cobalt offset print shadow down-right, a distinctly folded up warm orange corner at lower right. Print a compact editorial layout on that paper: a small bold horizontal heading rule, a precisely drafted simple deep-blue right triangle with one fine compass construction arc on the left and a few neat short parallel blue rules of decreasing lengths on the right. No glyphs. The extracted paper must plainly match the smaller slides in the film below it. Emphasize the selected page with exactly FOUR distinct thick, short, clean vermilion L-shaped CROPPING CORNERS hugging the outside of the four corners of the page like camera framing marks. The corners rotate with the page and are open between. This orange frame is the strongest accent in the whole picture. Clean poster hierarchy. Leave breathing room to the right of this lifted sheet so it stays fully on canvas.
+Composition constraint: the upper LEFT 55 percent of the canvas, from top down to y=59%, is completely EMPTY pale creamy paper. Clean, softly flecked grain there for overlay later, no lines or marks. Nothing in that space. No additional floating objects. No realistic words, letters, numbers, handwriting, watermarks, UI, buttons, labels, meaningful text, logos, arrows, play icons, people, mountains, paper airplanes, decorative circles or discs. No outer border, gradients, digital 3D, glossy surfaces or clip art. One unified gorgeous analog woodcut print.
 ```
 
-### 夜间 · 以日间图为输入进行编辑
-
-输出为 [resources/nocturne.png](../resources/nocturne.png)。
+### 夜间 · [resources/frame-night.png](../resources/frame-night.png)
 
 ```text
 Use case: lighting-weather
-Image 1 is the edit target. Create the NIGHT colorway of this exact landscape woodblock print. Change only the palette. Preserve 3:2 full bleed composition, paper page with folded corner and printed disc, flowing filmstrip with identical perforations, blank cell and changing disc phases, all positions, shapes, scale, lines and inks. Change empty ivory sky to extremely dark midnight blue with delicate printed indigo grain and a very few tiny gold pinprick stars near the right side. ALL the left 56 percent of sky must stay very dark, quiet and completely free of subjects, later used to overlay pale text. Change vermilion sun in the extracted page AND every little film cell into the same pale warm golden moon over thin horizontal silver lines on an indigo blue night background. Keep the ivory rim and folded corner of the paper bright. Give film edges and sprockets enough light contrast, warm moonlit glints, saturated blue, violet and lapis tones, delicate gold engraving on blue woodcut curves along the very bottom. Tactile vintage woodblock grain, rich distinct color, iconic bold print. No changes to layout, no new subjects, letters, digits, watermarks, frames, borders, UI, stamps or typography.
+Image 1 is the sole edit target. Make a precise NIGHT two-tone blue and gold ink colorway of this same landscape 3:2 analog woodblock print. Preserve the exact composition, film curve, every sprocket and frame division, the empty cell, the evolving geometry lesson in the individual film cells, and the same tilted single sheet, its four printed corner brackets, layout and curled bottom right corner with zero movement or redesign. Only swap the inks.
+The entire warm paper background becomes a very dark near-black midnight navy-blue paper with beautiful subtle fine indigo washi grain. Keep the entire upper left area very dark, solid and quiet. The thick film strip becomes saturated deep ultramarine and electric lapis-blue with luminous delicate lines of pale gold ink finely outlining its two edges. Sprocket holes are warm pale ivory. Inside the film cells put indigo chalkboard-blue ground with the identical evolving geometry diagrams and short rules now printed in warm ivory ink. Keep the missing frame empty midnight blue. The reverse of the folded film at the very bottom shows rich lapis and violet shadow with silver-blue and pale gold engraved parallel hatching.
+For the large extracted course page on the right, give it a crisp, clearly visible warm ivory paper border, a strong midnight offset shadow, rich deep cobalt-blue printed inner rectangle, and golden ochre turned-up paper corner. Preserve the exact existing triangle, right angle square, tiny dots, construction arc, bold heading rule and thinner parallel rules on this sheet, illuminated in clean warm ivory lines like chalk on an indigo board. Its exact four exterior L-shaped framing brackets become strong luminous warm amber-yellow ink. This should be the brightest accent. Crisp, restrained, refined, dramatic contrast. No glow. Preserve vintage woodcut grain: warm golden ink against deep indigos and saturated blues. No orange or red, no sun or moon or stars, no lettering, no added symbols or patterns. Keep all areas free of text and new elements. No new objects. Art only, full bleed.
 ```

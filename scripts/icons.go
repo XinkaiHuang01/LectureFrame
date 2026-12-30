@@ -13,8 +13,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
+
+	"local/lectureframe/resources"
 )
 
 func check(err error) {
@@ -74,11 +77,8 @@ func windowsIcons(icon *ui.SVG) {
 func installer() {
 	art := ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 288">
     <rect x="0" y="0" width="600" height="288" fill="#ffffff" />
-    <g stroke="#174f9b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M253 122v-10h10m16 0h10v10m0 12v10h-10m-16 0h-10v-10M302 128h44m-13-13 13 13-13 13"/>
-    </g>
-    <path d="M260 131a11 11 0 0 1 22 0Z" fill="#f3662b"/>
-    <path d="M259 135h24" fill="none" stroke="#174f9b" stroke-width="3"/>
+    <g transform="translate(251 108)">` + strings.ReplaceAll(resources.FrameMark, "currentColor", "#174f9b") + `</g>
+    <path d="M302 128h44m-13-13 13 13-13 13" stroke="#174f9b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`))
 	for i, path := range []string{"build/drag.png", "build/drag@2x.png"} {
 		f, err := os.Create(path)

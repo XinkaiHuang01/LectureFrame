@@ -55,3 +55,42 @@ func TestToolbarClearance(t *testing.T) {
 		}
 	}
 }
+
+// Render the import panel at its actual sizes, including just before and
+// after a folder label changes. Keep the controls clear of the printed
+// framing marks and leave the first slide of the filmstrip unobstructed.
+func TestImportPrintClearance(t *testing.T) {
+	s := testStudio()
+	tt := ui.NewTester(func(c *ui.Context) {
+		w, h := c.Size()
+		c.SetTheme(inkTheme(c.Theme().Dark, c.Preferences()))
+		s.welcome(c, w, h)
+	}, 620, 439)
+	for _, dark := range []bool{false, true} {
+		tt.SetDark(dark)
+		for _, size := range [][2]int{
+			{294, 193}, {311, 204}, {364, 238}, {378, 362}, {402, 362},
+			{415, 272}, {417, 273}, {441, 386}, {465, 410}, {470, 308},
+			{489, 320}, {490, 321}, {534, 374}, {535, 350}, {536, 351},
+			{553, 486}, {580, 498}, {620, 439}, {774, 362}, {974, 430},
+		} {
+			tt.SetSize(size[0], size[1])
+			tt.Frame()
+			w, h := float32(size[0]), float32(size[1])
+			scale := max(w/1536, h/1024)
+			// First accent at x=852 in both originals. The top of the strip
+			// stays below y=625 beneath the controls.
+			left := 852*scale - (1536*scale-w)*.68
+			top := 625*scale - (1024*scale-h)*.48
+			for _, name := range []string{"导入录像", "选择文件", "选择文件夹", "录像只在本机处理"} {
+				b, ok := tt.Find(name)
+				if !ok && name == "录像只在本机处理" {
+					continue
+				}
+				if !ok || b.X+b.W+6 > left || b.Y+b.H+6 > top {
+					t.Errorf("panel %v, dark %t: %s %v extends outside clear area %.1f × %.1f", size, dark, name, b, left, top)
+				}
+			}
+		}
+	}
+}

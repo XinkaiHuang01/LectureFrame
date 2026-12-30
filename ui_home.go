@@ -72,10 +72,15 @@ func (s *studio) welcome(c *ui.Context, width, height float32) {
 		fg, sub, button, caption = ui.Hex("#fff3db"), ui.Hex("#c0cbe1"), ui.Hex("#ffdda1"), ui.Hex("#112746")
 	}
 	pad := min(48, max(14, width*.065))
+	// Both prints are 3:2. After Cover crops a tall panel, the nearest
+	// framing mark starts at 55.5% of the scaled print, not of the panel.
+	const anchorX = .68
+	printW := max(width, height*1.5)
+	room := printW*.555 - (printW-width)*anchorX - pad
 	size := min(44, max(22, width*.069))
 	offset, gap := height*.12, float32(8)
 	note := "将课程录像或文件夹拖到这里"
-	if width < 490 {
+	if room < 230 {
 		note = "拖入录像或文件夹"
 		gap = 4
 		offset = height * .095
@@ -84,14 +89,17 @@ func (s *studio) welcome(c *ui.Context, width, height float32) {
 		offset = height * .075
 	}
 	ui.Column(c.Key("print")).Size(width, height).Shrink(0).Clip().Children(func() {
-		filmPrint(c, .60, .48)
+		filmPrint(c, anchorX, .48)
 		ui.Column(c).Absolute().Top(offset).Left(pad).Gap(gap).AlignItems(ui.Start).Children(func() {
 			serif(c, "导入录像", size, fg).LetterSpacing(1.3)
 			ink(c, note, min(16, max(12, width*.036)), 490, sub).SingleLine()
 			ui.Row(c).Gap(8).Margin(gap, 0, 0, 0).Children(func() {
 				bh, px := float32(40), float32(16)
-				if width < 490 {
+				if room < 262 {
 					bh, px = 34, 9
+				}
+				if room < 152 {
+					px = 6
 				}
 				selectBtn := action(c, "选择文件", iPlus, filled).Height(bh).PaddingX(px).KeyShortcuts(ui.Cmd, ui.KeyO).
 					Tooltip("选择课程录像  " + shortcut("O"))
@@ -100,15 +108,15 @@ func (s *studio) welcome(c *ui.Context, width, height float32) {
 				}
 				selectBtn.Background(button).TextColor(caption).OnClick(func() { s.choose(false) })
 				label := "选择文件夹"
-				if width < 490 {
+				if room < 262 {
 					label = "文件夹"
 				}
-				if width < 365 {
+				if room < 204 {
 					label = ""
 				}
 				folder := action(c, label, iFolder, outlined).Height(bh).PaddingX(px).KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyO).
 					Label("选择文件夹").Tooltip("导入整个文件夹  " + shortcut("⇧O")).OnClick(func() { s.choose(true) })
-				if width < 365 {
+				if label == "" {
 					folder.Size(34, 34).Padding(0)
 				}
 				bg := t.Surface.Alpha(.42)
@@ -117,14 +125,13 @@ func (s *studio) welcome(c *ui.Context, width, height float32) {
 				}
 				folder.Background(bg).Border(1, t.Text.Alpha(.2)).TextColor(fg)
 			})
+			if width >= 470 && height >= 320 {
+				ui.Row(c).Gap(6).Margin(4, 0, 0, 0).TextColor(sub).Children(func() {
+					ui.Icon(c, iLock).FontSize(13)
+					ui.Text(c, "录像只在本机处理").FontSize(12).FontWeight(500)
+				})
+			}
 		})
-		if width >= 500 {
-			ui.Row(c).Absolute().Left(pad).Bottom(24).Padding(5, 9).Radius(6).Gap(7).
-				TextColor(ui.Hex("#ffffff")).Background(ui.RGBA(4, 18, 42, .84)).Children(func() {
-				ui.Icon(c, iLock).FontSize(14)
-				ui.Text(c, "录像只在本机处理").FontSize(12).FontWeight(510)
-			})
-		}
 	})
 }
 

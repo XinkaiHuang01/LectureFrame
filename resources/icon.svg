@@ -1,31 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
  <defs>
   <path id="tile" d="M512 100C696 100 788 100 855 167S922 326 922 510 922 786 855 853 696 920 512 920 236 920 169 853 102 694 102 510 102 234 169 167 328 100 512 100Z"/>
-  <clipPath id="mask"><use href="#tile"/></clipPath>
-  <linearGradient id="paper" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fffaec"/><stop offset="1" stop-color="#ffdeac"/></linearGradient>
-  <linearGradient id="disc" x1=".3" y1="0" x2=".5" y2="1"><stop stop-color="#ff7a39"/><stop offset="1" stop-color="#ea390f"/></linearGradient>
-  <linearGradient id="film" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#2766b5"/><stop offset=".55" stop-color="#113e81"/><stop offset="1" stop-color="#081c47"/></linearGradient>
-  <path id="slot" d="M-18-11h36v22h-36z" fill="#fff1d5"/>
-  <g id="holes">
-   <use href="#slot" x="150"/><use href="#slot" x="222"/><use href="#slot" x="294"/><use href="#slot" x="366"/><use href="#slot" x="438"/><use href="#slot" x="510"/><use href="#slot" x="582"/><use href="#slot" x="654"/><use href="#slot" x="726"/><use href="#slot" x="798"/><use href="#slot" x="870"/>
-  </g>
+  <linearGradient id="paper" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fffbee"/><stop offset="1" stop-color="#ffdead"/></linearGradient>
+  <linearGradient id="orange" x1=".15" y1="0" x2=".7" y2="1"><stop stop-color="#ff873e"/><stop offset=".6" stop-color="#ff5a1e"/><stop offset="1" stop-color="#ed3e11"/></linearGradient>
+  <linearGradient id="fold" x1="0" y1=".5" x2=".8" y2=".85"><stop stop-color="#fff1c6"/><stop offset="1" stop-color="#ffac4e"/></linearGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#205fac"/><stop offset=".6" stop-color="#113d78"/><stop offset="1" stop-color="#081e4e"/></linearGradient>
  </defs>
  <use href="#tile" y="16" fill="#071c40" opacity=".12"/>
  <use href="#tile" y="7" fill="#071c40" opacity=".21"/>
  <use href="#tile" fill="url(#paper)" stroke="#e7ceaf" stroke-width="3"/>
- <g clip-path="url(#mask)">
-  <path fill="url(#film)" d="M84 204H940V816H84Z"/>
-  <use href="#holes" y="252"/><use href="#holes" y="768"/>
-  <path fill="#fff0cf" d="M86 298H168V724H86ZM854 298H940V724H854Z"/>
-  <path fill="#3776b7" d="M86 569H168V724H86ZM854 569H940V724H854Z"/>
-  <g transform="rotate(-9 513 507)">
-   <path fill="#061a3b" opacity=".45" d="M241 331H816V647L721 737H241Z"/>
-   <path fill="#fff7e5" d="M223 294H798V610L703 704H223Z"/>
-   <circle cx="509" cy="505" r="142" fill="url(#disc)"/>
-   <path fill="url(#film)" d="M251 513H770V616L697 676H251Z"/>
-   <path fill="none" stroke="#ffebc7" stroke-width="10" d="M251 515H770M251 548H770M251 588H770M251 634H747"/>
-   <path fill="#09234e" opacity=".55" d="M661 608L798 610 703 704Z"/>
-   <path fill="#ffc378" d="M703 704L798 610 703 610Z"/>
-  </g>
+ <path d="M216 378V250H344 M680 250H808V378 M216 642V770H344 M680 770H808V642" fill="none" stroke="url(#ink)" stroke-width="65" stroke-linecap="round" stroke-linejoin="round"/>
+ <g transform="rotate(-8 512 510)">
+   <path fill="#963300" opacity=".14" d="M301 368H747V592L640 692H301Z"/>
+   <path fill="url(#orange)" d="M287 350Q287 342 295 342H729Q737 342 737 350V578L637 678H295Q287 678 287 670Z"/>
+   <path d="M377 451H647M377 553H553" fill="none" stroke="#fff9e9" stroke-width="45" stroke-linecap="round"/>
+   <path fill="#a8330c" opacity=".48" d="M610 551L737 578 637 678Z"/>
+   <path fill="url(#fold)" d="M637 678L737 578H637Z"/>
  </g>
 </svg>
