@@ -23,8 +23,6 @@ https://github.com/XinkaiHuang01/LectureFrame/releases/tag/v2.0.1
 Build commands and upstream sources are in scripts/media.sh and scripts/sources.sh.
 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 """)
-section("LectureWave / UI and build script adaptations",
-        Path("docs/LectureWave-MIT.txt").read_text())
 required = set()
 for binary in sys.argv[2:]:
     info = output("go", "version", "-m", binary)

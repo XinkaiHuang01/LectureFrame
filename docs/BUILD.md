@@ -1,6 +1,6 @@
 # 构建与测试
 
-本仓库包含原生界面、视频处理逻辑、辅助进程源码、日夜插图和打包脚本。打包主机为 Apple 芯片 Mac，目标为 macOS 13 及以上的 arm64、x86_64、Universal，以及 Windows 10 / 11 x64。构建过程不依赖 LectureWave 工作区。
+本仓库包含原生界面、视频处理逻辑、辅助进程源码、日夜插图和打包脚本。打包主机为 Apple 芯片 Mac，目标为 macOS 13 及以上的 arm64、x86_64、Universal，以及 Windows 10 / 11 x64。
 
 ## 准备环境
 
@@ -40,7 +40,8 @@ bash scripts/windows.sh
 
 - macOS 可将 `all` 替换为 `Universal`、`arm64` 或 `x86_64`。只需要应用本体时运行 `bash scripts/mac.sh Universal --app-only`。本地启动路径为 `build/Universal/LectureFrame.app`。
 - Windows 在 Mac 上通过 LLVM-MinGW 和 NSIS 交叉编译，生成安装程序、卸载程序与每用户快捷方式。打包脚本自动准备工具。
-- 安装包和视频解码库的上游源码归档生成在 `release/`。macOS 使用临时签名，Windows 安装程序未签名。第三方声明位于安装目录的 `Licenses/THIRD_PARTY_NOTICES.txt` 或 Mac 应用的 `Contents/Resources/Licenses/THIRD_PARTY_NOTICES.txt`。
+- 安装包和视频解码库的上游源码归档生成在 `release/`。macOS 使用临时签名，Windows 安装程序未签名。
+- 打包脚本将[共用界面与构建代码的 MIT 许可](LectureWave-MIT.txt)和第三方依赖声明 `THIRD_PARTY_NOTICES.txt` 分开存放。macOS 的许可目录为应用内的 `Contents/Resources/Licenses/`，Windows 为安装目录下的 `Licenses/`。
 
 ## 验证
 

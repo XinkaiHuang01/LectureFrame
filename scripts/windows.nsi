@@ -43,6 +43,7 @@ Section
  SetOutPath "$INSTDIR\bin\tessdata"
  File "../build/windows/bin/tessdata/eng.traineddata"
  SetOutPath "$INSTDIR\Licenses"
+ File "../build/windows/Licenses/LectureWave-MIT.txt"
  File "../build/windows/Licenses/THIRD_PARTY_NOTICES.txt"
  SetOutPath "$INSTDIR"
  WriteUninstaller "$INSTDIR\Uninstall.exe"

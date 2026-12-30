@@ -27,6 +27,7 @@ cmp resources/macos/Info.plist "$contents/Info.plist"
 for file in frame-day.png frame-night.png; do cmp "resources/$file" "$res/$file"; done
 cmp resources/macos/AppIcon.icns "$res/AppIcon.icns"
 cmp build/deps/eng.traineddata "$res/tessdata/eng.traineddata"
+cmp docs/LectureWave-MIT.txt "$res/Licenses/LectureWave-MIT.txt"
 test -s "$res/Licenses/THIRD_PARTY_NOTICES.txt"
 for exe in "$contents/MacOS/LectureFrame" "$bin"/{ffmpeg,ffprobe,page-ocr,page-align,tesseract} "$libs"/*.dylib; do
   test "$(lipo -archs "$exe")" = "$expected"

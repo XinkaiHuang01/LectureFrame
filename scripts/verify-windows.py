@@ -17,6 +17,8 @@ required = {"LectureFrame.exe", "bin/tessdata/eng.traineddata", "Licenses/THIRD_
 required.update("bin/" + s + ".exe" for s in ["ffmpeg", "ffprobe", "tesseract", "page-align", "page-ocr"])
 if not all(Path(p) in files for p in required):
     raise SystemExit("Missing files in staging directory")
+if (stage/"Licenses/LectureWave-MIT.txt").read_bytes() != (root/"docs/LectureWave-MIT.txt").read_bytes():
+    raise SystemExit("Shared code license mismatch")
 with TemporaryDirectory() as folder:
     subprocess.run([seven, "x", "-y", "-o"+folder, str(installer)], check=True, stdout=subprocess.DEVNULL)
     out = Path(folder)

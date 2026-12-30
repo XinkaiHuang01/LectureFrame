@@ -15,6 +15,7 @@ bash scripts/helpers.sh windows build/windows
 x86_64-w64-mingw32-windres -i scripts/windows.rc -o app_windows_amd64.syso -O coff
 trap 'rm -f app_windows_amd64.syso' EXIT
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -tags=mygo_nowebview -trimpath -ldflags='-s -w -H=windowsgui' -o build/windows/LectureFrame.exe .
+cp docs/LectureWave-MIT.txt build/windows/Licenses/
 python3 scripts/notices.py windows build/windows/LectureFrame.exe >build/windows/Licenses/THIRD_PARTY_NOTICES.txt
 python3 - <<'PY' >build/remove-files.nsh
 from pathlib import Path

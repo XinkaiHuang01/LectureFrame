@@ -39,6 +39,7 @@ for variant in "${targets[@]}"; do
     cp "${binaries[0]}" "$base/MacOS/LectureFrame"
   fi
   bash scripts/helpers.sh "$variant" "$base"
+  cp docs/LectureWave-MIT.txt "$base/Resources/Licenses/"
   python3 scripts/notices.py macOS "${binaries[@]}" > "$base/Resources/Licenses/THIRD_PARTY_NOTICES.txt"
   codesign -fs - --timestamp=none "$stage/LectureFrame.app"
   codesign --verify --deep --strict "$stage/LectureFrame.app"
